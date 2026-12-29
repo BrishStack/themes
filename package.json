@@ -1,0 +1,38 @@
+{
+  "name": "brishstack-theme",
+  "displayName": "BrishStack Theme",
+  "version": "1.0.0",
+  "description": "Three calm, readable themes in dark and light: Official, colourful Raindrops, and high-contrast Lightning. With optional cursive.",
+  "publisher": "brishstack",
+  "author": "BrishStack",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "icon": "icon.png",
+  "galleryBanner": { "color": "#1d2c3b", "theme": "dark" },
+  "categories": ["Themes"],
+  "keywords": ["brishstack", "dark theme", "light theme", "high contrast", "cursive", "italic", "accessible", "color blind"],
+  "repository": { "type": "git", "url": "https://github.com/BrishStack/theme.git" },
+  "homepage": "https://github.com/BrishStack/theme#readme",
+  "bugs": { "url": "https://github.com/BrishStack/theme/issues" },
+  "engines": { "vscode": "^1.80.0" },
+  "extensionKind": ["ui", "workspace"],
+  "contributes": {
+    "themes": [
+      { "label": "BrishStack Official Dark", "uiTheme": "vs-dark", "path": "./themes/official-dark.json" },
+      { "label": "BrishStack Official Light", "uiTheme": "vs", "path": "./themes/official-light.json" },
+      { "label": "BrishStack Raindrops Dark", "uiTheme": "vs-dark", "path": "./themes/raindrops-dark.json" },
+      { "label": "BrishStack Raindrops Light", "uiTheme": "vs", "path": "./themes/raindrops-light.json" },
+      { "label": "BrishStack Lightning Dark", "uiTheme": "hc-black", "path": "./themes/lightning-dark.json" },
+      { "label": "BrishStack Lightning Light", "uiTheme": "hc-light", "path": "./themes/lightning-light.json" }
+    ]
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "package": "npm run build && npm test && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1"
+  }
+}
