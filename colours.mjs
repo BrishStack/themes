@@ -1,4 +1,4 @@
-// Every colour of the three themes. `build.mjs` turns them into the files in `themes/`.
+// Every colour of the three themes. The `build.mjs` of each editor turns them into its files.
 //
 // Grounds:  ground (code), side (bars), hl (current line), sel (selected row), hover, line (borders)
 // Bar:      status, statusInk

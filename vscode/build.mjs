@@ -1,7 +1,7 @@
-// Writes `themes/*.json` from `colours.mjs`: npm run build
+// Writes `themes/*.json` from `../colours.mjs`: npm run build
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { themes } from './colours.mjs';
+import { themes } from '../colours.mjs';
 
 const title = (word) => word[0].toUpperCase() + word.slice(1);
 

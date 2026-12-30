@@ -1,12 +1,7 @@
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { test } from 'node:test';
-import { files } from '../build.mjs';
 import { themes } from '../colours.mjs';
 
-const root = join(import.meta.dirname, '..');
-const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const CODE = ['ink', 'mark', 'comment', 'keyword', 'storage', 'string', 'tag', 'type', 'function', 'number', 'attr'];
 const STATES = ['add', 'del', 'warn', 'info', 'link', 'heading', 'accent', 'green', 'magenta', 'cyan', 'blue'];
 const each = Object.entries(themes).flatMap(([name, modes]) => Object.entries(modes).map(([mode, c]) => ({ name, label: `${name} ${mode}`, c })));
@@ -23,23 +18,6 @@ const over = (hex, under) => {
   const strength = hex.length === 9 ? Number.parseInt(hex.slice(7), 16) / 255 : 1;
   return channels(hex).map((part, at) => part * strength + channels(under)[at] * (1 - strength));
 };
-
-test('the files are as build.mjs writes them', () => {
-  assert.deepEqual(readdirSync(join(root, 'themes')).sort(), Object.keys(files).sort());
-  for (const [name, text] of Object.entries(files)) assert.equal(readFileSync(join(root, 'themes', name), 'utf8'), text, `${name}: run "npm run build"`);
-});
-
-test('the extension lists every theme by its own name and kind', () => {
-  const kinds = { dark: 'vs-dark', light: 'vs', hcDark: 'hc-black', hcLight: 'hc-light' };
-  const listed = manifest.contributes.themes;
-  assert.equal(listed.length, Object.keys(files).length);
-  for (const { label, uiTheme, path } of listed) {
-    const theme = JSON.parse(files[path.replace('./themes/', '')]);
-    assert.equal(label, theme.name);
-    assert.equal(uiTheme, kinds[theme.type]);
-  }
-  assert.ok(existsSync(join(root, manifest.icon)));
-});
 
 test('every colour is a real one', () => {
   for (const { label, c } of each) for (const [name, colour] of Object.entries(c)) assert.match(colour, /^#[0-9a-f]{6}([0-9a-f]{2})?$/, `${label} ${name}`);
