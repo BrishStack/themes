@@ -91,11 +91,11 @@ A test checks these for all six themes before each release:
 - In Lightning, words have at least 7 to 1 on the code background.
 - In Lightning, the main code colours stay clearly different in a simulation of protanopia, deuteranopia and tritanopia.
 
-A simulation is not the same as a person. If something is hard to read for you, please [tell us](https://github.com/BrishStack/theme/issues).
+A simulation is not the same as a person. If something is hard to read for you, please [tell us](https://github.com/BrishStack/themes/issues).
 
 ## Change it
 
-All colours are in `colours.mjs`, at the top of the [repository](https://github.com/BrishStack/theme). The files in `vscode/themes/` are
+All colours are in `colours.mjs`, at the top of the [repository](https://github.com/BrishStack/themes). The files in `vscode/themes/` are
 made from it. In the `vscode` folder, run:
 
 ```sh

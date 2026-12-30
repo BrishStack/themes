@@ -12,9 +12,9 @@
   "galleryBanner": { "color": "#1d2c3b", "theme": "dark" },
   "categories": ["Themes"],
   "keywords": ["brishstack", "dark theme", "light theme", "high contrast", "cursive", "italic", "accessible", "color blind"],
-  "repository": { "type": "git", "url": "https://github.com/BrishStack/theme.git", "directory": "vscode" },
-  "homepage": "https://github.com/BrishStack/theme/tree/main/vscode#readme",
-  "bugs": { "url": "https://github.com/BrishStack/theme/issues" },
+  "repository": { "type": "git", "url": "https://github.com/BrishStack/themes.git", "directory": "vscode" },
+  "homepage": "https://github.com/BrishStack/themes/tree/main/vscode#readme",
+  "bugs": { "url": "https://github.com/BrishStack/themes/issues" },
   "engines": { "vscode": "^1.80.0" },
   "extensionKind": ["ui", "workspace"],
   "contributes": {
@@ -30,7 +30,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test test/*.test.mjs ../test/*.test.mjs",
-    "package": "npm run build && npm test && vsce package --no-dependencies --baseContentUrl https://github.com/BrishStack/theme/blob/HEAD/vscode --baseImagesUrl https://github.com/BrishStack/theme/raw/HEAD/vscode"
+    "package": "npm run build && npm test && vsce package --no-dependencies --baseContentUrl https://github.com/BrishStack/themes/blob/HEAD/vscode --baseImagesUrl https://github.com/BrishStack/themes/raw/HEAD/vscode"
   },
   "devDependencies": {
     "@vscode/vsce": "^4.1.1"
