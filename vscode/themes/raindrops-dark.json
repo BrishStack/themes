@@ -313,18 +313,18 @@
     "symbolIcon.stringForeground": "#b3df72",
     "symbolIcon.keywordForeground": "#ff86c0",
     "symbolIcon.eventForeground": "#b9a6ff",
-    "scmGraph.foreground1": "#79b3ff",
+    "scmGraph.foreground5": "#79b3ff",
     "charts.blue": "#79b3ff",
     "chart.line": "#79b3ff",
-    "scmGraph.foreground2": "#ff86c0",
+    "scmGraph.foreground1": "#ff86c0",
     "charts.purple": "#ff86c0",
     "scmGraph.historyItemRemoteRefColor": "#ff86c0",
-    "scmGraph.foreground3": "#f3c46c",
+    "scmGraph.foreground2": "#f3c46c",
     "charts.yellow": "#f3c46c",
     "scmGraph.historyItemBaseRefColor": "#f3c46c",
-    "scmGraph.foreground4": "#b3df72",
+    "scmGraph.foreground3": "#b3df72",
     "charts.green": "#b3df72",
-    "scmGraph.foreground5": "#ff8093",
+    "scmGraph.foreground4": "#ff8093",
     "charts.red": "#ff8093",
     "scmGraph.historyItemHoverDeletionsForeground": "#ff8093",
     "scmGraph.historyItemRefColor": "#8fe0f0",
@@ -527,7 +527,8 @@
         "punctuation.definition.string",
         "markup.inline.raw",
         "markup.inserted.link",
-        "constant.other.symbol"
+        "constant.other.symbol",
+        "variable.other.enummember.hcl"
       ],
       "settings": {
         "foreground": "#b3df72"
@@ -556,7 +557,8 @@
     {
       "scope": [
         "entity.name.tag",
-        "support.class.component"
+        "support.class.component",
+        "meta.selector.stylus"
       ],
       "settings": {
         "foreground": "#58d6c6"
@@ -640,6 +642,12 @@
         "end.bracket.round.blade",
         "support.constant.handlebars",
         "constant.name.attribute.tag.pug",
+        "entity.other.attribute-name.handlebars",
+        "string.interpolated.pug",
+        "string.other.begin",
+        "string.other.end",
+        "string.other.strong",
+        "string.other.emphasis",
         "other.source.dart"
       ],
       "settings": {

@@ -43,6 +43,12 @@ const CODE = {
   'Handlebars: {{': ['mark', 'meta.function.inline.other.handlebars support.constant.handlebars'],
   'Handlebars: if': ['keyword', 'support.constant.handlebars keyword.control'],
   'Handlebars: size=': ['attr', 'entity.other.attribute-name.handlebars variable.parameter.handlebars'],
+  'Handlebars: = of size=': ['mark', 'meta.function.inline.other.handlebars entity.other.attribute-name.handlebars'],
+  'MDX: { of {x}': ['mark', 'entity.name.section.mdx string.other.begin.expression.mdx.js'],
+  'MDX: **': ['mark', 'string.other.strong.asterisk.mdx'],
+  'Pug: #{': ['mark', 'string.interpolated.pug'],
+  'Terraform: "aws_x" of a block': ['string', 'meta.block.hcl variable.other.enummember.hcl'],
+  'Stylus: &': ['tag', 'meta.selector.stylus'],
   'Angular: u in "as u"': ['ink', 'control.block.ng control.block.expression.ng entity.name.type.ts'],
   'TypeScript: a real type': ['type', 'source.ts entity.name.type.ts'],
   'Pug: ( of attributes': ['mark', 'meta.tag.other constant.name.attribute.tag.pug'],
@@ -143,6 +149,10 @@ test('words can be read in every part of the window', () => {
 
 test('the two sides of a merge conflict differ', () => {
   for (const { label, theme } of each) assert.notEqual(theme.colors['merge.currentHeaderBackground'], theme.colors['merge.incomingHeaderBackground'], label);
+});
+
+test('the first lines of the source control graph differ from the main line', () => {
+  for (const { label, theme } of each) for (const line of [1, 2, 3, 4]) assert.notEqual(theme.colors[`scmGraph.foreground${line}`], theme.colors['scmGraph.historyItemRefColor'], `${label} ${line}`);
 });
 
 test('every colour of a file is a real one', () => {
