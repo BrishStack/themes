@@ -1,4 +1,4 @@
-# BrishStack Theme
+# BrishStack Themes
 
 Three themes for VS Code, each in dark and light. Made to be easy to read for a whole day of work.
 
@@ -25,7 +25,7 @@ Three themes for VS Code, each in dark and light. Made to be easy to read for a 
 
 ## Use it
 
-1. Install **BrishStack Theme** from the Extensions view.
+1. Install **BrishStack Themes** from the Extensions view.
 2. Open the Command Palette and run **Preferences: Color Theme**.
 3. Choose one of the six themes whose names start with **BrishStack**.
 
