@@ -1,23 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { themes } from '../colours.mjs';
+import { channels, contrast, linear, over } from './contrast.mjs';
 
 const CODE = ['ink', 'mark', 'comment', 'keyword', 'storage', 'string', 'tag', 'type', 'function', 'number', 'attr'];
 const STATES = ['add', 'del', 'warn', 'info', 'link', 'heading', 'accent', 'green', 'magenta', 'cyan', 'blue'];
 const each = Object.entries(themes).flatMap(([name, modes]) => Object.entries(modes).map(([mode, c]) => ({ name, label: `${name} ${mode}`, c })));
-
-const channels = (hex) => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16) / 255);
-const linear = (part) => (part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4);
-const light = (rgb) => rgb.map(linear).reduce((sum, part, at) => sum + part * [0.2126, 0.7152, 0.0722][at], 0);
-const contrast = (a, b) => {
-  const [low, high] = [light(a), light(b)].sort((x, y) => x - y);
-  return (high + 0.05) / (low + 0.05);
-};
-/** A colour with strength (#rrggbbaa) laid over another. */
-const over = (hex, under) => {
-  const strength = hex.length === 9 ? Number.parseInt(hex.slice(7), 16) / 255 : 1;
-  return channels(hex).map((part, at) => part * strength + channels(under)[at] * (1 - strength));
-};
 
 test('every colour is a real one', () => {
   for (const { label, c } of each) for (const [name, colour] of Object.entries(c)) assert.match(colour, /^#[0-9a-f]{6}([0-9a-f]{2})?$/, `${label} ${name}`);
