@@ -35,4 +35,4 @@ jobs:
       - name: The tag must be the version in package.json
         run: test "$GITHUB_REF_NAME" = "vscode-v$(node -p "require('./package.json').version")"
       - run: npm ci --ignore-scripts
-      - run: npx --no-install vsce publish --oidc --packagePath "brishstack-theme-${GITHUB_REF_NAME#vscode-v}.vsix"
+      - run: npx --no-install vsce publish --oidc --skip-duplicate --packagePath "brishstack-theme-${GITHUB_REF_NAME#vscode-v}.vsix"
