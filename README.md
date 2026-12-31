@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/BrishStack/themes/main/logo/brishstack-themes.svg" alt="" width="72" height="72">
+
 # BrishStack Themes
 
 Three themes for code editors, each in dark and light. Made to be easy to read for a whole day of work.
